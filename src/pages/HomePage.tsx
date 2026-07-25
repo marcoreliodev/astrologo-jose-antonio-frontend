@@ -32,6 +32,11 @@ import { ZodiacGlyph } from '../components/ZodiacGlyph';
 import { SIGN_ICONS } from '../lib/zodiac-icons';
 import { SignsShowcase } from '../components/SignsShowcase';
 import { FaqAccordion } from '../components/FaqAccordion';
+import {
+  BookMoreInfoToggle,
+  BookMoreInfoContent,
+  BookHighlightsGrid,
+} from '../components/BookMoreInfo';
 import { FloatingGlyphs } from '../components/FloatingGlyphs';
 import { HeroGenerateFlow } from '../components/HeroGenerateFlow';
 import { ChartResultView } from '../components/ChartResultView';
@@ -63,7 +68,9 @@ export default function HomePage() {
 
 function HeroSection() {
   const { isOpen, openFlow, closeFlow } = useGenerateFlow();
-  const [generatedChart, setGeneratedChart] = useState<AstralChart | null>(null);
+  const [generatedChart, setGeneratedChart] = useState<AstralChart | null>(
+    null
+  );
 
   const resetFlow = () => {
     setGeneratedChart(null);
@@ -81,7 +88,10 @@ function HeroSection() {
       <AnimatedCosmicBackdrop variant="hero" />
 
       {generatedChart ? (
-        <div id="gerar-mapa" className="relative mx-auto max-w-6xl scroll-mt-20 px-6 py-16 lg:py-20">
+        <div
+          id="gerar-mapa"
+          className="relative mx-auto max-w-6xl scroll-mt-20 px-6 py-16 lg:py-20"
+        >
           <div className="mb-8 flex flex-col gap-4 rounded-2xl bg-offwhite/10 p-5 backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between">
             <div>
               <span className="text-xs font-semibold uppercase tracking-[0.25em] text-bronze-light">
@@ -94,10 +104,15 @@ function HeroSection() {
                 {new Date(
                   generatedChart.birthYear,
                   generatedChart.birthMonth - 1,
-                  generatedChart.birthDay,
-                ).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })}{' '}
+                  generatedChart.birthDay
+                ).toLocaleDateString('pt-BR', {
+                  day: '2-digit',
+                  month: 'long',
+                  year: 'numeric',
+                })}{' '}
                 às {String(generatedChart.birthHour).padStart(2, '0')}:
-                {String(generatedChart.birthMin).padStart(2, '0')} · {generatedChart.city}
+                {String(generatedChart.birthMin).padStart(2, '0')} ·{' '}
+                {generatedChart.city}
               </p>
             </div>
             <div className="flex shrink-0 gap-3">
@@ -118,7 +133,10 @@ function HeroSection() {
             </div>
           </div>
 
-          <div className="rounded-3xl bg-offwhite p-4 sm:p-6" style={{ animation: 'rise-fade 0.4s ease-out' }}>
+          <div
+            className="rounded-3xl bg-offwhite p-4 sm:p-6"
+            style={{ animation: 'rise-fade 0.4s ease-out' }}
+          >
             <ChartResultView chart={generatedChart} />
           </div>
         </div>
@@ -127,7 +145,11 @@ function HeroSection() {
           {/* layout: texto/formulário + roda do mapa astral */}
           <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16">
             {/* coluna esquerda — texto ou fluxo de geração do mapa */}
-            <div id="gerar-mapa" className="scroll-mt-20" style={{ animation: 'rise-fade 0.5s ease-out' }}>
+            <div
+              id="gerar-mapa"
+              className="scroll-mt-20"
+              style={{ animation: 'rise-fade 0.5s ease-out' }}
+            >
               {isOpen ? (
                 <HeroGenerateFlow onGenerated={setGeneratedChart} />
               ) : (
@@ -140,14 +162,16 @@ function HeroSection() {
                   <h1 className="mt-6 font-display text-4xl font-bold leading-[1.1] text-offwhite sm:text-5xl">
                     Descubra o que os astros
                     <br />
-                    <span className="bronze-gradient-text">diziam no seu nascimento.</span>
+                    <span className="bronze-gradient-text">
+                      diziam no seu nascimento.
+                    </span>
                   </h1>
 
                   <p className="mt-6 max-w-lg text-lg leading-relaxed text-offwhite/70">
-                    Informe sua data, horário e cidade de nascimento e gere seu mapa astral
-                    completo em segundos: planetas, casas e aspectos calculados com precisão
-                    e traduzidos para uma leitura clara, com a curadoria do astrólogo José
-                    Antonio.
+                    Informe sua data, horário e cidade de nascimento e gere seu
+                    mapa astral completo em segundos: planetas, casas e aspectos
+                    calculados com precisão e traduzidos para uma leitura clara,
+                    com a curadoria do astrólogo José Antonio.
                   </p>
 
                   <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -155,7 +179,9 @@ function HeroSection() {
                       type="button"
                       onClick={openFlow}
                       className="inline-flex items-center justify-center gap-2 rounded-xl bg-marte px-6 py-3.5 text-[15px] font-semibold text-offwhite transition-all hover:bg-marte-dark hover:shadow-lg hover:shadow-marte/30 active:scale-[0.99]"
-                      style={{ animation: 'btn-pulse 2.2s ease-in-out infinite' }}
+                      style={{
+                        animation: 'btn-pulse 2.2s ease-in-out infinite',
+                      }}
                     >
                       <Sparkles size={18} />
                       Gere seu mapa astral gratuito
@@ -173,11 +199,24 @@ function HeroSection() {
 
                   <div className="mt-8 flex items-center gap-3 text-sm text-offwhite/55">
                     <span className="flex -space-x-2">
-                      <ZodiacGlyph svg={SIGN_ICONS.Aries} size={16} className="text-bronze-light" />
-                      <ZodiacGlyph svg={SIGN_ICONS.Leo} size={16} className="text-bronze-light" />
-                      <ZodiacGlyph svg={SIGN_ICONS.Scorpio} size={16} className="text-bronze-light" />
+                      <ZodiacGlyph
+                        svg={SIGN_ICONS.Aries}
+                        size={16}
+                        className="text-bronze-light"
+                      />
+                      <ZodiacGlyph
+                        svg={SIGN_ICONS.Leo}
+                        size={16}
+                        className="text-bronze-light"
+                      />
+                      <ZodiacGlyph
+                        svg={SIGN_ICONS.Scorpio}
+                        size={16}
+                        className="text-bronze-light"
+                      />
                     </span>
-                    Interpretação assinada por José Antonio, astrólogo há mais de 40 anos.
+                    Interpretação assinada por José Antonio, astrólogo há mais
+                    de 40 anos.
                   </div>
                 </>
               )}
@@ -234,7 +273,10 @@ function HeroSection() {
 
 function SignsSection() {
   return (
-    <section id="signos" className="relative overflow-hidden bg-offwhite py-20 sm:py-28">
+    <section
+      id="signos"
+      className="relative overflow-hidden bg-offwhite py-20 sm:py-28"
+    >
       <FloatingGlyphs />
       <div className="relative mx-auto max-w-6xl px-6">
         <Reveal className="mb-12 text-center">
@@ -245,8 +287,8 @@ function SignsSection() {
             Os 12 signos e o que eles revelam
           </h2>
           <p className="mx-auto mt-4 max-w-lg text-base text-ink-soft">
-            Passe o mouse ou toque em cada signo para ver as datas, o elemento
-            e o planeta regente.
+            Passe o mouse ou toque em cada signo para ver as datas, o elemento e
+            o planeta regente.
           </p>
         </Reveal>
 
@@ -279,7 +321,10 @@ function HowItWorksSection() {
   ];
 
   return (
-    <section id="como-funciona" className="relative overflow-hidden bg-offwhite py-20 sm:py-28">
+    <section
+      id="como-funciona"
+      className="relative overflow-hidden bg-offwhite py-20 sm:py-28"
+    >
       <FloatingGlyphs />
       <div className="relative mx-auto max-w-6xl px-6">
         <Reveal className="mb-14 text-center">
@@ -290,8 +335,8 @@ function HowItWorksSection() {
             Seu mapa astral em 3 passos
           </h2>
           <p className="mx-auto mt-4 max-w-lg text-base text-ink-soft">
-            Simples, rápido e gratuito. Leva menos de um minuto para gerar o mapa
-            completo.
+            Simples, rápido e gratuito. Leva menos de um minuto para gerar o
+            mapa completo.
           </p>
         </Reveal>
 
@@ -308,7 +353,9 @@ function HowItWorksSection() {
                 <h3 className="font-display text-lg font-semibold text-noturno">
                   {step.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-ink-soft">{step.text}</p>
+                <p className="text-sm leading-relaxed text-ink-soft">
+                  {step.text}
+                </p>
               </div>
             </Reveal>
           ))}
@@ -332,7 +379,10 @@ function HowItWorksSection() {
 
 function EphemerisSection() {
   return (
-    <section id="efemerides" className="relative overflow-hidden bg-offwhite py-20 sm:py-28">
+    <section
+      id="efemerides"
+      className="relative overflow-hidden bg-offwhite py-20 sm:py-28"
+    >
       <FloatingGlyphs />
       <div className="relative mx-auto max-w-3xl px-6">
         <Reveal className="mb-10 text-center">
@@ -403,7 +453,9 @@ function FeaturesSection() {
                 <h3 className="font-display text-base font-semibold text-offwhite">
                   {feature.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-offwhite/65">{feature.text}</p>
+                <p className="text-sm leading-relaxed text-offwhite/65">
+                  {feature.text}
+                </p>
               </div>
             </Reveal>
           ))}
@@ -424,7 +476,9 @@ function AboutSection() {
     <section className="relative overflow-hidden bg-noturno py-20 sm:py-28">
       <div
         className="absolute inset-0"
-        style={{ background: 'linear-gradient(180deg, #0E2A5E 0%, #081E48 100%)' }}
+        style={{
+          background: 'linear-gradient(180deg, #0E2A5E 0%, #081E48 100%)',
+        }}
       />
       <AnimatedCosmicBackdrop variant="about" />
 
@@ -441,7 +495,8 @@ function AboutSection() {
               <div
                 className="absolute h-52 w-52 rounded-full opacity-60 blur-xl sm:h-64 sm:w-64"
                 style={{
-                  background: 'conic-gradient(from 180deg, #C70039, #B8860B, #081E48, #C70039)',
+                  background:
+                    'conic-gradient(from 180deg, #C70039, #B8860B, #081E48, #C70039)',
                   animation: 'orbit-spin 12s linear infinite',
                 }}
                 aria-hidden
@@ -454,7 +509,11 @@ function AboutSection() {
             </div>
           </Reveal>
 
-          <Reveal direction="right" delay={100} className="text-center sm:text-left">
+          <Reveal
+            direction="right"
+            delay={100}
+            className="text-center sm:text-left"
+          >
             <span className="text-xs font-semibold uppercase tracking-[0.25em] text-bronze-light">
               O astrólogo
             </span>
@@ -490,46 +549,63 @@ function AboutSection() {
 }
 
 function BookSection() {
+  const [showMore, setShowMore] = useState(false);
+
   return (
     <section id="livro" className="bg-offwhite pb-20 pt-16 sm:pb-28 sm:pt-20">
       <div className="mx-auto max-w-6xl px-6">
-        <Reveal className="flex flex-col items-center gap-6 rounded-2xl border border-line bg-white p-8 text-center sm:flex-row sm:gap-8 sm:p-10 sm:text-left">
-          <img
-            src="/images/capa-livro-2026.png"
-            alt="Capa do livro 2026: O Ano da Conquista"
-            className="w-28 shrink-0 rounded-md drop-shadow-lg sm:w-32"
-          />
-          <div className="flex-1">
-            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-bronze">
-              Para se aprofundar
-            </span>
-            <h2 className="mt-2 font-display text-xl font-semibold text-noturno sm:text-2xl">
-              2026: O Ano da Conquista
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-              Depois de conhecer seu mapa astral, aprofunde-se na regência de Marte
-              em 2026 com o guia escrito por José Antonio — disponível para compra
-              na Amazon.
-            </p>
+        <Reveal className="overflow-hidden rounded-2xl border border-line bg-white p-8 sm:p-10">
+          <div className="flex flex-col gap-8 sm:flex-row sm:items-start">
+            <div className="mx-auto shrink-0 sm:mx-0">
+              <img
+                src="/images/capa-livro-2026.png"
+                alt="Capa do livro Guia Astrológico 2026: O Ano da Conquista"
+                className="w-32 rounded-md drop-shadow-lg sm:w-40"
+              />
+            </div>
+
+            <div className="flex-1 text-center sm:text-left">
+              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-bronze">
+                Para se aprofundar
+              </span>
+              <h2 className="mt-2 font-display text-xl font-semibold text-noturno sm:text-2xl">
+                Guia Astrológico 2026: O Ano da Conquista
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                Depois de conhecer seu mapa astral, entenda quando agir, quando
+                esperar e como tomar decisões melhores em 2026. Um manual
+                estratégico — não de previsões — para atravessar os próximos 12
+                meses com mais direção, escrito por José Antonio.
+              </p>
+
+              <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-start">
+                <Link
+                  to="/livros"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-marte px-5 py-2.5 text-sm font-semibold text-offwhite transition-all hover:bg-marte-dark"
+                  style={{ animation: 'btn-pulse 2.2s ease-in-out infinite' }}
+                >
+                  <BookOpen size={16} />
+                  Comprar livro
+                </Link>
+                <a
+                  href={EXTERNAL_LINKS.bookHotmart}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-noturno/15 px-5 py-2.5 text-sm font-semibold text-noturno transition-all hover:bg-noturno/5"
+                >
+                  Comprar na Hotmart
+                </a>
+                <BookMoreInfoToggle
+                  open={showMore}
+                  onToggle={() => setShowMore((v) => !v)}
+                />
+              </div>
+            </div>
           </div>
-          <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
-            <Link
-              to="/livros"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-marte px-5 py-2.5 text-sm font-semibold text-offwhite transition-all hover:bg-marte-dark"
-              style={{ animation: 'btn-pulse 2.2s ease-in-out infinite' }}
-            >
-              <BookOpen size={16} />
-              Comprar livro físico
-            </Link>
-            <a
-              href={EXTERNAL_LINKS.bookHotmart}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-noturno/15 px-5 py-2.5 text-sm font-semibold text-noturno transition-all hover:bg-noturno/5"
-            >
-              Versão digital
-            </a>
-          </div>
+
+          <BookHighlightsGrid className="mt-8 border-t border-line pt-8" />
+
+          {showMore && <BookMoreInfoContent />}
         </Reveal>
       </div>
     </section>
@@ -538,7 +614,10 @@ function BookSection() {
 
 function FaqSection() {
   return (
-    <section id="faq" className="relative overflow-hidden bg-offwhite py-20 sm:py-28">
+    <section
+      id="faq"
+      className="relative overflow-hidden bg-offwhite py-20 sm:py-28"
+    >
       <FloatingGlyphs />
       <div className="relative mx-auto max-w-6xl px-6">
         <Reveal className="mb-12 text-center">
@@ -643,7 +722,10 @@ function SocialSection() {
   ];
 
   return (
-    <section id="redes" className="relative overflow-hidden bg-offwhite py-20 sm:py-28">
+    <section
+      id="redes"
+      className="relative overflow-hidden bg-offwhite py-20 sm:py-28"
+    >
       <FloatingGlyphs />
       <div className="relative mx-auto max-w-6xl px-6">
         <Reveal className="mb-12 text-center">
@@ -688,8 +770,8 @@ function FinalCtaSection() {
             Seu mapa astral está esperando pelos astros certos.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-offwhite/70">
-            Informe seu e-mail e uma senha, e descubra agora os planetas,
-            casas e aspectos calculados no exato momento do seu nascimento.
+            Informe seu e-mail e uma senha, e descubra agora os planetas, casas
+            e aspectos calculados no exato momento do seu nascimento.
           </p>
         </div>
 
@@ -738,5 +820,3 @@ function WhatsappSection() {
     </section>
   );
 }
-
-

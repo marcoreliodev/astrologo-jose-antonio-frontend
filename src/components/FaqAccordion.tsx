@@ -1,9 +1,14 @@
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, MessageCircle } from "lucide-react";
+import { EXTERNAL_LINKS } from "../lib/external-links";
 
 interface FaqItem {
   question: string;
   answer: string;
+  cta?: {
+    label: string;
+    href: string;
+  };
 }
 
 const FAQ_ITEMS: FaqItem[] = [
@@ -25,7 +30,11 @@ const FAQ_ITEMS: FaqItem[] = [
   {
     question: "O mapa astral gratuito é completo?",
     answer:
-      "Sim — o mapa gratuito traz todos os planetas, casas e aspectos calculados com precisão astronômica. Para uma leitura aprofundada e personalizada, você também pode marcar uma consulta com José Antonio.",
+      "Sim — o mapa gratuito traz todos os planetas, casas e aspectos calculados com precisão astronômica. Para uma leitura aprofundada e personalizada, você pode marcar uma consulta com José Antonio.",
+    cta: {
+      label: "Marcar consulta no WhatsApp",
+      href: EXTERNAL_LINKS.whatsapp,
+    },
   },
   {
     question: "Posso gerar o mapa de outras pessoas, como filhos ou familiares?",
@@ -62,12 +71,23 @@ export function FaqAccordion() {
               />
             </button>
             {isOpen && (
-              <p
-                className="px-6 pb-5 text-sm leading-relaxed text-ink-soft"
+              <div
+                className="px-6 pb-5"
                 style={{ animation: "accordion-open 0.25s ease-out" }}
               >
-                {item.answer}
-              </p>
+                <p className="text-sm leading-relaxed text-ink-soft">{item.answer}</p>
+                {item.cta && (
+                  <a
+                    href={item.cta.href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-[1.02] active:scale-95"
+                  >
+                    <MessageCircle size={16} />
+                    {item.cta.label}
+                  </a>
+                )}
+              </div>
             )}
           </div>
         );
