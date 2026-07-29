@@ -5,12 +5,13 @@ import { LandingHeader } from '../components/LandingHeader';
 import { LandingFooter } from '../components/LandingFooter';
 import { FloatingGlyphs } from '../components/FloatingGlyphs';
 import { Reveal } from '../components/Reveal';
+import { ReelEmbed } from '../components/ReelEmbed';
 import {
   BookMoreInfoToggle,
   BookMoreInfoContent,
   BookHighlightsGrid,
 } from '../components/BookMoreInfo';
-import { EXTERNAL_LINKS } from '../lib/external-links';
+import { EXTERNAL_LINKS, BOOK_REELS } from '../lib/external-links';
 
 interface Book {
   slug: string;
@@ -76,8 +77,42 @@ export default function BooksPage() {
         </div>
       </section>
 
+      <BookReelsSection />
+
       <LandingFooter />
     </div>
+  );
+}
+
+function BookReelsSection() {
+  return (
+    <section className="pb-16 sm:pb-20">
+      <div className="mx-auto max-w-6xl px-6">
+        <Reveal className="mb-10 text-center">
+          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-bronze">
+            Direto do Instagram
+          </span>
+          <h2 className="mt-3 font-display text-2xl font-semibold text-noturno sm:text-3xl">
+            Reels que ilustram o livro
+          </h2>
+          <p className="mx-auto mt-4 max-w-lg text-base text-ink-soft">
+            Alguns vídeos de José Antonio comentando os temas do Guia
+            Astrológico 2026: O Ano da Conquista.
+          </p>
+        </Reveal>
+
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {BOOK_REELS.map((reel, index) => (
+            <Reveal key={reel.shortcode || index} delay={index * 100}>
+              <ReelEmbed
+                url={`https://www.instagram.com/reel/${reel.shortcode}/`}
+                caption={reel.caption}
+              />
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 

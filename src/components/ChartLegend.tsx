@@ -5,7 +5,7 @@ import {
   RETROGRADE_ICON,
   SIGN_ICONS,
 } from '../lib/zodiac-icons';
-import { PLANET_LABELS, SIGN_LABELS, SIGN_ORDER } from '../lib/astro-labels';
+import { ASPECT_GLYPHS, PLANET_LABELS, SIGN_LABELS, SIGN_ORDER } from '../lib/astro-labels';
 
 const LEGEND_POINTS: { key: string; label: string }[] = [
   { key: 'Sun', label: PLANET_LABELS.Sun },
@@ -27,18 +27,24 @@ const LEGEND_POINTS: { key: string; label: string }[] = [
 
 const LEGEND_ASPECTS: { key: string; label: string; colorClass: string }[] = [
   { key: 'conjunction', label: 'Conjunção', colorClass: 'text-ink-soft' },
+  { key: 'semisextile', label: 'Semisextil', colorClass: 'text-ink-soft' },
   { key: 'sextile', label: 'Sextil', colorClass: 'text-[#3F8A5C]' },
+  { key: 'semisquare', label: 'Semiquadratura', colorClass: 'text-marte' },
   { key: 'square', label: 'Quadratura', colorClass: 'text-marte' },
   { key: 'trine', label: 'Trígono', colorClass: 'text-[#3F8A5C]' },
+  { key: 'sesquisquare', label: 'Sesquiquadratura', colorClass: 'text-marte' },
+  { key: 'quincunx', label: 'Quincúncio', colorClass: 'text-ink-soft' },
   { key: 'opposition', label: 'Oposição', colorClass: 'text-marte' },
 ];
 
 function LegendRow({
   svg,
+  glyph,
   label,
   iconClassName = 'bg-bronze/10 text-bronze',
 }: {
-  svg: string;
+  svg?: string;
+  glyph?: string;
   label: string;
   iconClassName?: string;
 }) {
@@ -47,7 +53,11 @@ function LegendRow({
       <span
         className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${iconClassName}`}
       >
-        <ZodiacGlyph svg={svg} size={14} />
+        {svg ? (
+          <ZodiacGlyph svg={svg} size={14} />
+        ) : (
+          <span className="text-sm leading-none">{glyph}</span>
+        )}
       </span>
       <span className="text-sm text-ink-soft">{label}</span>
     </li>
@@ -99,6 +109,7 @@ export function ChartLegendAspectsSigns() {
               <LegendRow
                 key={aspect.key}
                 svg={ASPECT_ICONS[aspect.key]}
+                glyph={ASPECT_GLYPHS[aspect.key]}
                 label={aspect.label}
                 iconClassName={`bg-ink-soft/10 ${aspect.colorClass}`}
               />

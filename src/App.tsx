@@ -15,9 +15,11 @@ import BooksPage from "./pages/BooksPage";
 import { ProtectedRoute, GuestRoute, AdminRoute } from "./components/RouteGuards";
 import { GlobalWhatsappButton } from "./components/GlobalWhatsappButton";
 import { GenerateFlowProvider } from "./context/GenerateFlowContext";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 
 function App() {
   return (
+    <ErrorBoundary>
     <BrowserRouter>
       <GenerateFlowProvider>
         <Routes>
@@ -49,6 +51,7 @@ function App() {
         <GlobalWhatsappButton />
       </GenerateFlowProvider>
     </BrowserRouter>
+    </ErrorBoundary>
   );
 }
 

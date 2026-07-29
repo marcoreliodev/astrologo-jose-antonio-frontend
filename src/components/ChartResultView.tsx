@@ -3,6 +3,7 @@ import { ChartHeaderCards } from './ChartHeaderCards';
 import { ChartAspectTable } from './ChartAspectTable';
 import { ChartLegendPoints, ChartLegendAspectsSigns } from './ChartLegend';
 import { ChartWhatsappCta } from './ChartWhatsappCta';
+import { ChartReelsSection } from './ChartReelsSection';
 import { ZodiacGlyph } from './ZodiacGlyph';
 import { SIGN_ICONS } from '../lib/zodiac-icons';
 import { SIGN_DESCRIPTIONS, translateSign } from '../lib/astro-labels';
@@ -55,9 +56,11 @@ export function ChartResultView({ chart }: { chart: AstralChart }) {
         </div>
       </div>
 
-      <div className="min-w-0">
+      <div className="mb-8 min-w-0">
         <ChartAspectTable chartData={chart.chartData} />
       </div>
+
+      <ChartReelsSection groups={chart.reels} />
 
       <ChartWhatsappCta chart={chart} />
     </>

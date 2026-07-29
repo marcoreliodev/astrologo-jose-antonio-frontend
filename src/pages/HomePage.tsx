@@ -32,6 +32,7 @@ import { ZodiacGlyph } from '../components/ZodiacGlyph';
 import { SIGN_ICONS } from '../lib/zodiac-icons';
 import { SignsShowcase } from '../components/SignsShowcase';
 import { FaqAccordion } from '../components/FaqAccordion';
+import { MAPA_FAQ_ITEMS, CONSULTA_FAQ_ITEMS } from '../lib/faq-data';
 import {
   BookMoreInfoToggle,
   BookMoreInfoContent,
@@ -42,7 +43,7 @@ import { HeroGenerateFlow } from '../components/HeroGenerateFlow';
 import { ChartResultView } from '../components/ChartResultView';
 import { CurrentEphemerisTable } from '../components/CurrentEphemerisTable';
 import { useGenerateFlow } from '../context/GenerateFlowContext';
-import { EXTERNAL_LINKS, FEATURED_REELS } from '../lib/external-links';
+import { EXTERNAL_LINKS, FEATURED_REELS, BOOK_REELS } from '../lib/external-links';
 import type { AstralChart } from '../types/charts';
 
 export default function HomePage() {
@@ -56,6 +57,7 @@ export default function HomePage() {
       <FeaturesSection />
       <AboutSection />
       <BookSection />
+      <BookReelsSection />
       <FaqSection />
       <ReelsSection />
       <SocialSection />
@@ -612,6 +614,38 @@ function BookSection() {
   );
 }
 
+function BookReelsSection() {
+  return (
+    <section className="bg-offwhite pb-20 sm:pb-28">
+      <div className="mx-auto max-w-6xl px-6">
+        <Reveal className="mb-10 text-center">
+          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-bronze">
+            Direto do Instagram
+          </span>
+          <h2 className="mt-3 font-display text-2xl font-semibold text-noturno sm:text-3xl">
+            Reels que ilustram o livro
+          </h2>
+          <p className="mx-auto mt-4 max-w-lg text-base text-ink-soft">
+            Alguns vídeos de José Antonio comentando os temas do Guia
+            Astrológico 2026: O Ano da Conquista.
+          </p>
+        </Reveal>
+
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {BOOK_REELS.map((reel, index) => (
+            <Reveal key={reel.shortcode || index} delay={index * 100}>
+              <InstagramEmbed
+                shortcode={reel.shortcode}
+                caption={reel.caption}
+              />
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function FaqSection() {
   return (
     <section
@@ -630,7 +664,20 @@ function FaqSection() {
         </Reveal>
 
         <Reveal delay={100}>
-          <FaqAccordion />
+          <FaqAccordion items={MAPA_FAQ_ITEMS} />
+        </Reveal>
+
+        <Reveal className="mb-12 mt-20 text-center">
+          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-bronze">
+            Consulta com José Antonio
+          </span>
+          <h2 className="mt-3 font-display text-3xl font-semibold text-noturno sm:text-4xl">
+            Dúvidas sobre a Consulta Astrológica
+          </h2>
+        </Reveal>
+
+        <Reveal delay={100}>
+          <FaqAccordion items={CONSULTA_FAQ_ITEMS} />
         </Reveal>
       </div>
     </section>

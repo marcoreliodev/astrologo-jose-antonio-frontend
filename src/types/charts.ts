@@ -47,6 +47,18 @@ export interface ChartData {
   aspects: ChartAspect[];
 }
 
+export interface ChartReelItem {
+  title: string;
+  url: string;
+}
+
+export interface ChartReelGroup {
+  planet: string;
+  sign: number;
+  signName: string;
+  reels: ChartReelItem[];
+}
+
 export interface AstralChart {
   id: string;
   name: string;
@@ -64,6 +76,7 @@ export interface AstralChart {
   userId: string;
   createdAt: string;
   updatedAt: string;
+  reels?: ChartReelGroup[];
 }
 
 export interface CreateChartPayload {

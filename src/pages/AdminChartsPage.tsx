@@ -131,7 +131,11 @@ export default function AdminChartsPage() {
                       className="border-b border-line last:border-0 hover:bg-noturno/[0.02]"
                     >
                       <td className="px-6 py-4 font-medium text-ink">
-                        <Link to={`/mapa-astral/${chart.id}`} className="hover:text-marte">
+                        <Link
+                          to={`/mapa-astral/${chart.id}`}
+                          state={{ from: "/admin/mapas", fromLabel: "Mapas astrais (admin)" }}
+                          className="hover:text-marte"
+                        >
                           {chart.name}
                         </Link>
                       </td>

@@ -11,9 +11,21 @@ export const EXTERNAL_LINKS = {
   whatsapp: 'https://wa.me/5561991941326',
 } as const;
 
+export function extractInstagramShortcode(url: string): string | null {
+  if (!url) return null;
+  const match = url.match(/instagram\.com\/(?:reel|p|tv)\/([^/?#]+)/i);
+  return match?.[1] ?? null;
+}
+
+export function extractGoogleDriveFileId(url: string): string | null {
+  if (!url) return null;
+  const match = url.match(/drive\.google\.com\/file\/d\/([^/?#]+)/i);
+  return match?.[1] ?? null;
+}
+
 export const FEATURED_REELS: { shortcode: string; caption: string }[] = [
   {
-    shortcode: 'DWFPhINj1qS',
+    shortcode: 'DSYXQLBlA7V',
     caption: '',
   },
   {
@@ -21,7 +33,16 @@ export const FEATURED_REELS: { shortcode: string; caption: string }[] = [
     caption: '',
   },
   {
-    shortcode: 'DZ_S7YBvQfV',
+    shortcode: 'DTRA1xTipMC',
     caption: '',
   },
+];
+
+export const BOOK_REELS: { shortcode: string; caption: string }[] = [
+  { shortcode: 'Da1JIF8EhVM', caption: '' },
+  { shortcode: 'Da7xN-cgPYM', caption: '' },
+  { shortcode: 'DbBZD3pCF2P', caption: '' },
+  { shortcode: 'DbEAMyBDHRz', caption: '' },
+  { shortcode: 'DbMUUa6AONI', caption: '' },
+  { shortcode: 'DbUFRkGvvuV', caption: '' },
 ];

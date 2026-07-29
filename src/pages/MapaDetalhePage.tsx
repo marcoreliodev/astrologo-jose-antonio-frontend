@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, CalendarDays, MapPin, ShieldAlert, Trash2 } from "lucide-react";
 import { LandingHeader } from "../components/LandingHeader";
 import { ChartResultView } from "../components/ChartResultView";
@@ -13,8 +13,13 @@ import { getApiErrorMessage } from "../lib/api-client";
 export default function MapaDetalhePage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const location = useLocation();
   const queryClient = useQueryClient();
   const [confirmOpen, setConfirmOpen] = useState(false);
+
+  const navState = location.state as { from?: string; fromLabel?: string } | null;
+  const backTo = navState?.from ?? "/meus-mapas";
+  const backLabel = navState?.fromLabel ?? "Meus mapas";
 
   const {
     data: chart,
@@ -31,7 +36,7 @@ export default function MapaDetalhePage() {
     mutationFn: () => deleteChart(id!),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["charts"] });
-      navigate("/meus-mapas", { replace: true });
+      navigate(backTo, { replace: true });
     },
   });
 
@@ -41,11 +46,11 @@ export default function MapaDetalhePage() {
 
       <main className="mx-auto max-w-6xl px-6 py-10">
         <Link
-          to="/meus-mapas"
+          to={backTo}
           className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-ink-soft transition-colors hover:text-noturno"
         >
           <ArrowLeft size={16} />
-          Meus mapas
+          {backLabel}
         </Link>
 
         {isLoading ? (

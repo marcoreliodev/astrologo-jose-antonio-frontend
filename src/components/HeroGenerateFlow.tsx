@@ -12,7 +12,7 @@ import { AlertBanner } from "./AlertBanner";
 import { accountStepSchema, type AccountStepValues } from "../schemas/generate-flow";
 import { chartFormSchema, type ChartFormValues } from "../schemas/charts";
 import { register as registerRequest } from "../api/auth";
-import { createChart } from "../api/charts";
+import { createChart, getChart } from "../api/charts";
 import { getApiErrorMessage } from "../lib/api-client";
 import { useAuth } from "../context/AuthContext";
 import { useGenerateFlow } from "../context/GenerateFlowContext";
@@ -63,7 +63,14 @@ export function HeroGenerateFlow({ onGenerated }: { onGenerated: (chart: AstralC
   });
 
   const chartMutation = useMutation({
-    mutationFn: createChart,
+    mutationFn: async (payload: ReturnType<typeof buildChartPayload>) => {
+      const created = await createChart(payload);
+      try {
+        return await getChart(created.id);
+      } catch {
+        return created;
+      }
+    },
     onSuccess: (chart) => onGenerated(chart),
     onError: (error) => setApiError(getApiErrorMessage(error)),
   });

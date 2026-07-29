@@ -43,6 +43,7 @@ const POINT_ORDER = [
 const ASPECT_COLORS: Record<string, string> = {
   conjunction: "text-ink-soft",
   semisextile: "text-ink-soft",
+  semisquare: "text-marte",
   sextile: "text-[#3F8A5C]",
   square: "text-marte",
   trine: "text-[#3F8A5C]",

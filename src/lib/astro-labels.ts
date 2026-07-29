@@ -63,6 +63,7 @@ export const ASPECT_LABELS: Record<string, string> = {
   sextile: "Sextil",
   quincunx: "Quincúncio",
   semisextile: "Semisextil",
+  semisquare: "Semiquadratura",
   sesquisquare: "Sesquiquadratura",
 };
 
@@ -93,6 +94,7 @@ export const ASPECT_GLYPHS: Record<string, string> = {
   trine: "△",
   sextile: "⚹",
   semisextile: "⚺",
+  semisquare: "∠",
   quincunx: "⚻",
   sesquisquare: "⚼",
 };
@@ -101,6 +103,7 @@ export const ASPECT_GLYPHS: Record<string, string> = {
 const ASPECT_DEFINITIONS: { name: string; degree: number; orb: number }[] = [
   { name: "conjunction", degree: 0, orb: 8 },
   { name: "semisextile", degree: 30, orb: 2 },
+  { name: "semisquare", degree: 45, orb: 2 },
   { name: "sextile", degree: 60, orb: 6 },
   { name: "square", degree: 90, orb: 8 },
   { name: "trine", degree: 120, orb: 8 },
