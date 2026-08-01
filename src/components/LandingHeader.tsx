@@ -44,14 +44,14 @@ export function LandingHeader() {
 
   const headerElement = (
     <header className="sticky top-0 z-30 border-b border-line/60 bg-offwhite/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
         <Link
           to="/"
-          className="flex shrink-0 items-center"
+          className="flex min-w-0 shrink items-center"
           onClick={closeMobile}
         >
-          <span className="whitespace-nowrap font-display text-lg font-semibold text-noturno">
-            Astrólogo José Antonio
+          <span className="font-display text-lg font-semibold leading-tight text-noturno">
+            Astrólogo José&nbsp;Antonio
           </span>
         </Link>
         <nav className="hidden shrink-0 items-center xl:flex">
@@ -142,7 +142,7 @@ export function LandingHeader() {
         </nav>
 
         {/* ações compactas para mobile: CTA curto + hambúrguer */}
-        <div className="flex items-center gap-2 xl:hidden">
+        <div className="flex shrink-0 items-center gap-2 xl:hidden">
           <button
             type="button"
             onClick={openFlow}

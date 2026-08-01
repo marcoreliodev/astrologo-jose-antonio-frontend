@@ -190,7 +190,7 @@ export function HeroGenerateFlow({
         </div>
       )}
 
-      <div className="max-h-[70vh] overflow-y-auto px-5 py-6">
+      <div className="px-5 py-6">
         {apiError && (
           <div className="mb-4">
             <AlertBanner message={apiError} />
