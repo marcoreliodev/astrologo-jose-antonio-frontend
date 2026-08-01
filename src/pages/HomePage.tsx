@@ -12,6 +12,7 @@ import {
   GraduationCap,
   Layers3,
   Brain,
+  Check,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { LandingHeader } from '../components/LandingHeader';
@@ -28,8 +29,6 @@ import { Reveal } from '../components/Reveal';
 import { AnimatedCosmicBackdrop } from '../components/AnimatedCosmicBackdrop';
 import { ZodiacWheel } from '../components/ZodiacWheel';
 import { SpiralOrbit } from '../components/SpiralOrbit';
-import { ZodiacGlyph } from '../components/ZodiacGlyph';
-import { SIGN_ICONS } from '../lib/zodiac-icons';
 import { SignsShowcase } from '../components/SignsShowcase';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { MAPA_FAQ_ITEMS, CONSULTA_FAQ_ITEMS } from '../lib/faq-data';
@@ -43,7 +42,11 @@ import { HeroGenerateFlow } from '../components/HeroGenerateFlow';
 import { ChartResultView } from '../components/ChartResultView';
 import { CurrentEphemerisTable } from '../components/CurrentEphemerisTable';
 import { useGenerateFlow } from '../context/GenerateFlowContext';
-import { EXTERNAL_LINKS, FEATURED_REELS, BOOK_REELS } from '../lib/external-links';
+import {
+  EXTERNAL_LINKS,
+  FEATURED_REELS,
+  BOOK_REELS,
+} from '../lib/external-links';
 import type { AstralChart } from '../types/charts';
 
 export default function HomePage() {
@@ -69,22 +72,25 @@ export default function HomePage() {
 }
 
 function HeroSection() {
-  const { isOpen, openFlow, closeFlow } = useGenerateFlow();
   const [generatedChart, setGeneratedChart] = useState<AstralChart | null>(
     null
   );
 
   const resetFlow = () => {
     setGeneratedChart(null);
-    closeFlow();
   };
 
   return (
     <section className="relative overflow-hidden bg-noturno">
       <div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: "url('/images/hero-background.webp')" }}
+      />
+      <div
         className="absolute inset-0"
         style={{
-          background: 'linear-gradient(180deg, #081E48 0%, #0E2A5E 100%)',
+          background:
+            'linear-gradient(180deg, rgba(8,30,72,0.75) 0%, rgba(14,42,94,0.85) 100%)',
         }}
       />
       <AnimatedCosmicBackdrop variant="hero" />
@@ -143,127 +149,141 @@ function HeroSection() {
           </div>
         </div>
       ) : (
-        <div className="relative mx-auto max-w-6xl px-6 py-16 lg:py-24">
-          {/* layout: texto/formulário + roda do mapa astral */}
-          <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16">
-            {/* coluna esquerda — texto ou fluxo de geração do mapa */}
-            <div
-              id="gerar-mapa"
-              className="scroll-mt-20"
-              style={{ animation: 'rise-fade 0.5s ease-out' }}
-            >
-              {isOpen ? (
+        <div
+          id="gerar-mapa"
+          className="relative mx-auto grid max-w-6xl scroll-mt-20 gap-y-14 lg:gap-x-20 px-6 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-24"
+        >
+          <div
+            className="order-1 text-center lg:hidden"
+            style={{ animation: 'rise-fade 0.5s ease-out' }}
+          >
+            {/* mobile */}
+            <h1 className="font-display text-4xl font-black uppercase leading-[1.05] text-offwhite sm:text-5xl">
+              <span className="bronze-gradient-text">Mapa astral</span>
+              <br />
+              gratuito
+            </h1>
+            <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-offwhite/70 sm:text-lg">
+              Descubra o que os astros diziam no seu nascimento.
+            </p>
+          </div>
+
+          <div
+            className="order-2 w-full lg:order-none lg:col-start-2 lg:row-start-1"
+            style={{ animation: 'rise-fade 0.5s ease-out 0.1s both' }}
+          >
+            <div className="relative isolate mx-auto grid w-full max-w-sm place-items-center">
+              <ZodiacWheel
+                className="pointer-events-none col-start-1 row-start-1 aspect-square w-[170%] max-w-none opacity-70 sm:w-[155%]"
+                glyphSize={24}
+              />
+              <div className="relative z-10 col-start-1 row-start-1 w-full">
                 <HeroGenerateFlow onGenerated={setGeneratedChart} />
-              ) : (
-                <>
-                  <div className="inline-flex items-center gap-2 rounded-full bg-bronze/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-bronze-light">
-                    <Sparkles className="h-3.5 w-3.5" />
-                    Mapa astral gratuito
-                  </div>
-
-                  <h1 className="mt-6 font-display text-4xl font-bold leading-[1.1] text-offwhite sm:text-5xl">
-                    Descubra o que os astros
-                    <br />
-                    <span className="bronze-gradient-text">
-                      diziam no seu nascimento.
-                    </span>
-                  </h1>
-
-                  <p className="mt-6 max-w-lg text-lg leading-relaxed text-offwhite/70">
-                    Informe sua data, horário e cidade de nascimento e gere seu
-                    mapa astral completo em segundos: planetas, casas e aspectos
-                    calculados com precisão e traduzidos para uma leitura clara,
-                    com a curadoria do astrólogo José Antonio.
-                  </p>
-
-                  <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                    <button
-                      type="button"
-                      onClick={openFlow}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-marte px-6 py-3.5 text-[15px] font-semibold text-offwhite transition-all hover:bg-marte-dark hover:shadow-lg hover:shadow-marte/30 active:scale-[0.99]"
-                      style={{
-                        animation: 'btn-pulse 2.2s ease-in-out infinite',
-                      }}
-                    >
-                      <Sparkles size={18} />
-                      Gere seu mapa astral gratuito
-                    </button>
-                    <a
-                      href={EXTERNAL_LINKS.whatsapp}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-offwhite/20 bg-offwhite/5 px-6 py-3.5 text-[15px] font-semibold text-offwhite transition-all hover:bg-offwhite/10"
-                    >
-                      <MessageCircle size={18} />
-                      Marcar consulta
-                    </a>
-                  </div>
-
-                  <div className="mt-8 flex items-center gap-3 text-sm text-offwhite/55">
-                    <span className="flex -space-x-2">
-                      <ZodiacGlyph
-                        svg={SIGN_ICONS.Aries}
-                        size={16}
-                        className="text-bronze-light"
-                      />
-                      <ZodiacGlyph
-                        svg={SIGN_ICONS.Leo}
-                        size={16}
-                        className="text-bronze-light"
-                      />
-                      <ZodiacGlyph
-                        svg={SIGN_ICONS.Scorpio}
-                        size={16}
-                        className="text-bronze-light"
-                      />
-                    </span>
-                    Interpretação assinada por José Antonio, astrólogo há mais
-                    de 40 anos.
-                  </div>
-                </>
-              )}
-            </div>
-
-            {/* coluna direita — foto do astrólogo, espiral orbital e uma breve apresentação */}
-            <div
-              className="flex flex-col items-center gap-6"
-              style={{ animation: 'rise-fade 0.65s ease-out' }}
-            >
-              <div className="relative flex shrink-0 items-center justify-center">
-                <SpiralOrbit
-                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-                  size="clamp(260px, 34vw, 380px)"
-                  duration={85}
-                  opacity={0.5}
-                />
-                <div
-                  className="absolute h-full w-full rounded-[2rem] opacity-50 blur-xl"
-                  style={{
-                    background:
-                      'conic-gradient(from 200deg, #C70039, #B8860B, #081E48, #B8860B, #C70039)',
-                    animation: 'orbit-spin 14s linear infinite',
-                  }}
-                  aria-hidden
-                />
-                <img
-                  src="/images/jose-antonio.jpg"
-                  alt="Astrólogo José Antonio Coutinho Vinhas"
-                  className="relative w-52 rounded-[1.75rem] object-cover shadow-2xl sm:w-60 lg:w-64"
-                  style={{
-                    aspectRatio: '3/4',
-                    objectPosition: 'center top',
-                  }}
-                />
               </div>
+            </div>
+          </div>
 
-              <div className="max-w-xs text-center">
-                <p className="font-display text-4xl font-semibold text-offwhite">
+          <div className="order-3 text-center lg:hidden">
+            <ul className="mx-auto flex w-fit flex-col items-start gap-2.5 text-left">
+              {[
+                'Planetas, casas e aspectos calculados com precisão',
+                'Leitura clara, com legendas',
+                'Curadoria do astrólogo José Antonio',
+              ].map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-2.5 text-[15px] text-offwhite/80"
+                >
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-bronze/20 text-bronze-light">
+                    <Check size={13} strokeWidth={3} />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-9 flex items-stretch gap-4 rounded-2xl bg-offwhite/5 p-3 text-left">
+              <img
+                src="/images/jose-antonio.jpg"
+                alt="Astrólogo José Antonio Coutinho Vinhas"
+                className="w-24 shrink-0 rounded-xl object-cover sm:w-28"
+                style={{ objectPosition: 'center top' }}
+              />
+              <div className="flex flex-1 flex-col justify-center py-1">
+                <p className="font-display text-base font-bold text-bronze-light sm:text-lg">
                   José Antonio Coutinho Vinhas
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-offwhite/65">
+                <p className="mt-1 text-sm leading-snug text-offwhite/60">
                   Astrólogo, tarólogo e psicólogo — mais de 40 anos traduzindo a
-                  linguagem dos astros para decisões da vida real.
+                  linguagem dos astros.
                 </p>
+                <a
+                  href={EXTERNAL_LINKS.whatsapp}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-lg border border-offwhite/20 px-4 py-1.5 text-xs font-semibold text-offwhite transition-all hover:bg-offwhite/10"
+                >
+                  Marcar consulta
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div
+            className="hidden lg:col-start-1 lg:row-start-1 lg:flex lg:flex-col lg:text-left"
+            style={{ animation: 'rise-fade 0.5s ease-out' }}
+          >
+            {/* desktop */}
+            <h1 className="font-display text-5xl font-black uppercase leading-[1.05] text-offwhite">
+              <span className="bronze-gradient-text">Mapa astral</span>
+              <br />
+              gratuito
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-offwhite/70">
+              Descubra o que os astros diziam no seu nascimento.
+            </p>
+
+            <ul className="mt-6 flex w-fit flex-col items-start gap-2.5">
+              {[
+                'Planetas, casas e aspectos calculados com precisão',
+                'Leitura clara, com legendas',
+                'Curadoria do astrólogo José Antonio',
+              ].map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-2.5 text-[15px] text-offwhite/80"
+                >
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-bronze/20 text-bronze-light">
+                    <Check size={13} strokeWidth={3} />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-9 flex items-stretch gap-4 rounded-2xl bg-offwhite/5 p-3 text-left">
+              <img
+                src="/images/jose-antonio.jpg"
+                alt="Astrólogo José Antonio Coutinho Vinhas"
+                className="w-24 shrink-0 rounded-xl object-cover sm:w-28"
+                style={{ objectPosition: 'center top' }}
+              />
+              <div className="flex flex-1 flex-col justify-center py-1">
+                <p className="font-display text-base font-bold text-bronze-light sm:text-lg">
+                  José Antonio Coutinho Vinhas
+                </p>
+                <p className="mt-1 text-sm leading-snug text-offwhite/60">
+                  Astrólogo, tarólogo e psicólogo — mais de 40 anos traduzindo a
+                  linguagem dos astros.
+                </p>
+                <a
+                  href={EXTERNAL_LINKS.whatsapp}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-lg border border-offwhite/20 px-4 py-1.5 text-xs font-semibold text-offwhite transition-all hover:bg-offwhite/10"
+                >
+                  Marcar consulta
+                </a>
               </div>
             </div>
           </div>
