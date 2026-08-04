@@ -1,52 +1,64 @@
-import { useEffect, useState } from "react";
-import { Clock } from "lucide-react";
-import { getCurrentEphemeris } from "../api/ephemeris";
-import { getApiErrorMessage } from "../lib/api-client";
-import { translatePlanet } from "../lib/astro-labels";
-import { POINT_ICONS, RETROGRADE_ICON, SIGN_ICONS } from "../lib/zodiac-icons";
-import { ZodiacGlyph } from "./ZodiacGlyph";
-import { AlertBanner } from "./AlertBanner";
-import type { EphemerisBody, EphemerisResponse } from "../types/ephemeris";
+import { useEffect, useState } from 'react';
+import { Clock } from 'lucide-react';
+import { getCurrentEphemeris } from '../api/ephemeris';
+import { getApiErrorMessage } from '../lib/api-client';
+import { translatePlanet } from '../lib/astro-labels';
+import { POINT_ICONS, RETROGRADE_ICON, SIGN_ICONS } from '../lib/zodiac-icons';
+import { ZodiacGlyph } from './ZodiacGlyph';
+import { AlertBanner } from './AlertBanner';
+import type { EphemerisBody, EphemerisResponse } from '../types/ephemeris';
 
 const MONTH_LABELS = [
-  "Jan", "Fev", "Mar", "Abr", "Mai", "Jun",
-  "Jul", "Ago", "Set", "Out", "Nov", "Dez",
+  'Jan',
+  'Fev',
+  'Mar',
+  'Abr',
+  'Mai',
+  'Jun',
+  'Jul',
+  'Ago',
+  'Set',
+  'Out',
+  'Nov',
+  'Dez',
 ];
 
 function formatUtc(iso: string): string {
   const date = new Date(iso);
-  const day = String(date.getUTCDate()).padStart(2, "0");
+  const day = String(date.getUTCDate()).padStart(2, '0');
   const month = MONTH_LABELS[date.getUTCMonth()];
   const year = date.getUTCFullYear();
-  const hours = String(date.getUTCHours()).padStart(2, "0");
-  const minutes = String(date.getUTCMinutes()).padStart(2, "0");
+  const hours = String(date.getUTCHours()).padStart(2, '0');
+  const minutes = String(date.getUTCMinutes()).padStart(2, '0');
   return `${day}-${month}-${year}, ${hours}:${minutes}`;
 }
 
 function formatBrasilia(iso: string): string {
   const date = new Date(iso);
-  const parts = new Intl.DateTimeFormat("pt-BR", {
-    timeZone: "America/Sao_Paulo",
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
+  const parts = new Intl.DateTimeFormat('pt-BR', {
+    timeZone: 'America/Sao_Paulo',
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
   }).formatToParts(date);
 
-  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
-  const month = get("month").replace(".", "");
+  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
+  const month = get('month').replace('.', '');
   const capitalizedMonth = month.charAt(0).toUpperCase() + month.slice(1);
-  return `${get("day")}-${capitalizedMonth}-${get("year")}, ${get("hour")}:${get("minute")}`;
+  return `${get('day')}-${capitalizedMonth}-${get('year')}, ${get(
+    'hour'
+  )}:${get('minute')}`;
 }
 
 /** Formata a declinação (grau decimal, com sinal) como graus/minutos, ex: "20°05' N" / "4°21' S". */
 function formatDeclination(declination: number): string {
-  const hemisphere = declination >= 0 ? "N" : "S";
+  const hemisphere = declination >= 0 ? 'N' : 'S';
   const abs = Math.abs(declination);
   const degrees = Math.floor(abs);
   const minutes = Math.round((abs - degrees) * 60);
-  return `${degrees}°${String(minutes).padStart(2, "0")}' ${hemisphere}`;
+  return `${degrees}°${String(minutes).padStart(2, '0')}' ${hemisphere}`;
 }
 
 function EphemerisRow({ body }: { body: EphemerisBody }) {
@@ -74,11 +86,10 @@ function EphemerisRow({ body }: { body: EphemerisBody }) {
         {body.minute}'{body.second}"
         {body.retrograde && (
           <span
-            className="ml-1.5 inline-flex items-center gap-1 rounded-full bg-marte/10 px-1.5 py-0.5 text-marte"
+            className="ml-1.5 inline-flex items-center justify-center rounded-full bg-marte/10 p-1 text-marte"
             title="Retrógrado"
           >
             <ZodiacGlyph svg={RETROGRADE_ICON} size={12} />
-            <span className="text-[10px] font-bold uppercase">r</span>
           </span>
         )}
       </td>
@@ -120,7 +131,11 @@ export function CurrentEphemerisTable() {
   }
 
   if (error || !data) {
-    return <AlertBanner message={error ?? "Não foi possível carregar as efemérides."} />;
+    return (
+      <AlertBanner
+        message={error ?? 'Não foi possível carregar as efemérides.'}
+      />
+    );
   }
 
   return (

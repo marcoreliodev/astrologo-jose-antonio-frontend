@@ -9,9 +9,6 @@ import {
   Wand2,
   ScrollText,
   BookOpen,
-  GraduationCap,
-  Layers3,
-  Brain,
   Check,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -53,21 +50,143 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-offwhite">
       <LandingHeader />
-      <HeroSection />
-      <SignsSection />
-      <HowItWorksSection />
-      <EphemerisSection />
-      <FeaturesSection />
       <AboutSection />
+      <ConsultoriaSection />
+      <HowItWorksSection />
+      <HeroSection />
+      <InterpretacaoSection />
+      <ConsultaFaqSection />
       <BookSection />
       <BookReelsSection />
-      <FaqSection />
+      <SignsSection />
+      <EphemerisSection />
+      <MapaFaqSection />
       <ReelsSection />
       <SocialSection />
       <FinalCtaSection />
       <WhatsappSection />
       <LandingFooter />
     </div>
+  );
+}
+
+function AboutSection() {
+  return (
+    <section className="relative overflow-hidden bg-noturno">
+      <div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: "url('/images/hero-background.webp')" }}
+      />
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(8,30,72,0.55) 0%, rgba(8,20,48,0.75) 55%, rgba(8,20,48,0.95) 100%)',
+        }}
+      />
+      <AnimatedCosmicBackdrop variant="hero" />
+
+      <div className="relative mx-auto flex max-w-5xl flex-col items-center px-6 pt-20 pb-10 text-center sm:pt-28 sm:pb-14">
+        <Reveal>
+          <span className="text-xs font-semibold uppercase tracking-[0.35em] text-bronze-light">
+            Astrologia · Autoconhecimento · Direção
+          </span>
+          <h1 className="mt-5 font-display text-4xl font-black uppercase leading-[1.05] text-offwhite sm:text-6xl">
+            José Antonio
+            <br />
+            <span className="bronze-gradient-text">Coutinho Vinhas</span>
+          </h1>
+          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-offwhite/80">
+            Há mais de 40 anos traduzindo a linguagem dos astros em clareza,
+            direção e autoconhecimento real.
+          </p>
+        </Reveal>
+
+        <Reveal
+          delay={180}
+          className="mt-14 flex flex-col items-center gap-2 text-offwhite/50"
+        >
+          <span className="text-[11px] font-semibold uppercase tracking-[0.25em]">
+            Conheça minha trajetória
+          </span>
+          <span
+            className="h-9 w-px bg-gradient-to-b from-offwhite/50 to-transparent"
+            style={{ animation: 'float-soft 1.8s ease-in-out infinite' }}
+            aria-hidden
+          />
+        </Reveal>
+      </div>
+
+      <div className="relative mx-auto max-w-5xl px-6 pb-20 sm:pb-28">
+        <div className="grid gap-12 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-14">
+          <Reveal direction="left" className="flex justify-center">
+            <div className="relative flex shrink-0 items-center justify-center">
+              <SpiralOrbit
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+                size="clamp(230px, 32vw, 320px)"
+                duration={80}
+                opacity={0.55}
+              />
+              <div
+                className="absolute h-52 w-52 rounded-full opacity-60 blur-xl sm:h-64 sm:w-64"
+                style={{
+                  background:
+                    'conic-gradient(from 180deg, #C70039, #B8860B, #081E48, #C70039)',
+                  animation: 'orbit-spin 12s linear infinite',
+                }}
+                aria-hidden
+              />
+              <img
+                src="/images/jose-antonio-perfil.png"
+                alt="Astrólogo José Antonio"
+                className="relative h-52 w-52 rounded-full border-4 border-offwhite/90 object-cover shadow-2xl sm:h-64 sm:w-64"
+              />
+            </div>
+          </Reveal>
+
+          <Reveal
+            direction="right"
+            delay={100}
+            className="text-center sm:text-left"
+          >
+            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-bronze-light">
+              O Astrólogo
+            </span>
+            <h2 className="mt-3 font-display text-3xl font-semibold text-offwhite sm:text-4xl">
+              José Antonio Coutinho Vinhas
+            </h2>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-offwhite/70">
+              Há mais de 40 anos, José Antonio estuda a Astrologia como um
+              caminho de autoconhecimento e desenvolvimento da consciência.
+            </p>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-offwhite/70">
+              Sua missão é auxiliar cada pessoa a compreender, com profundidade
+              e clareza, a própria dinâmica interior: seus talentos, desafios,
+              padrões emocionais e potenciais de realização.
+            </p>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-offwhite/70">
+              Unindo sólida formação astrológica à compreensão da natureza
+              humana, transforma a linguagem simbólica do mapa astral em um
+              instrumento de reflexão, crescimento e escolhas mais conscientes.
+            </p>
+
+            <div className="mx-auto mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:justify-start">
+              <span className="inline-flex items-center rounded-full border border-offwhite/15 bg-offwhite/5 px-3.5 py-1.5 text-xs font-medium text-offwhite/80">
+                +40 anos de estudo e experiência
+              </span>
+              <span className="inline-flex items-center rounded-full border border-offwhite/15 bg-offwhite/5 px-3.5 py-1.5 text-xs font-medium text-offwhite/80">
+                Astrólogo
+              </span>
+            </div>
+            <p className="mx-auto mt-2 text-xs text-offwhite/55 sm:mx-0">
+              Também psicólogo e tarólogo
+            </p>
+
+            <div className="mx-auto mt-8 h-px w-20 bg-gradient-to-r from-bronze to-bronze-light sm:mx-0" />
+          </Reveal>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -79,6 +198,11 @@ function HeroSection() {
   const resetFlow = () => {
     setGeneratedChart(null);
   };
+
+  const heroBullets = [
+    'Planetas, casas e aspectos calculados com precisão',
+    'Dados astrológicos organizados com legendas para facilitar a identificação',
+  ];
 
   return (
     <section className="relative overflow-hidden bg-noturno">
@@ -164,7 +288,7 @@ function HeroSection() {
               gratuito
             </h1>
             <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-offwhite/70 sm:text-lg">
-              Descubra o que os astros diziam no seu nascimento.
+              Descubra o posicionamento dos astros no momento do seu nascimento.
             </p>
           </div>
 
@@ -185,11 +309,7 @@ function HeroSection() {
 
           <div className="order-3 text-center lg:hidden">
             <ul className="mx-auto flex w-fit flex-col items-start gap-2.5 text-left">
-              {[
-                'Planetas, casas e aspectos calculados com precisão',
-                'Leitura clara, com legendas',
-                'Curadoria do astrólogo José Antonio',
-              ].map((item) => (
+              {heroBullets.map((item) => (
                 <li
                   key={item}
                   className="flex items-start gap-2.5 text-[15px] text-offwhite/80"
@@ -211,11 +331,10 @@ function HeroSection() {
               />
               <div className="flex flex-1 flex-col justify-center py-1">
                 <p className="font-display text-base font-bold text-bronze-light sm:text-lg">
-                  José Antonio Coutinho Vinhas
+                  José Antonio
                 </p>
                 <p className="mt-1 text-sm leading-snug text-offwhite/60">
-                  Astrólogo, tarólogo e psicólogo — mais de 40 anos traduzindo a
-                  linguagem dos astros.
+                  Astrólogo com mais de 40 anos de estudo e experiência.
                 </p>
                 <a
                   href={EXTERNAL_LINKS.whatsapp}
@@ -240,15 +359,11 @@ function HeroSection() {
               gratuito
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-offwhite/70">
-              Descubra o que os astros diziam no seu nascimento.
+              Descubra o posicionamento dos astros no momento do seu nascimento.
             </p>
 
             <ul className="mt-6 flex w-fit flex-col items-start gap-2.5">
-              {[
-                'Planetas, casas e aspectos calculados com precisão',
-                'Leitura clara, com legendas',
-                'Curadoria do astrólogo José Antonio',
-              ].map((item) => (
+              {heroBullets.map((item) => (
                 <li
                   key={item}
                   className="flex items-start gap-2.5 text-[15px] text-offwhite/80"
@@ -270,11 +385,10 @@ function HeroSection() {
               />
               <div className="flex flex-1 flex-col justify-center py-1">
                 <p className="font-display text-base font-bold text-bronze-light sm:text-lg">
-                  José Antonio Coutinho Vinhas
+                  José Antonio
                 </p>
                 <p className="mt-1 text-sm leading-snug text-offwhite/60">
-                  Astrólogo, tarólogo e psicólogo — mais de 40 anos traduzindo a
-                  linguagem dos astros.
+                  Astrólogo com mais de 40 anos de estudo e experiência.
                 </p>
                 <a
                   href={EXTERNAL_LINKS.whatsapp}
@@ -293,29 +407,68 @@ function HeroSection() {
   );
 }
 
-function SignsSection() {
+function InterpretacaoSection() {
   return (
-    <section
-      id="signos"
-      className="relative overflow-hidden bg-offwhite py-20 sm:py-28"
-    >
-      <FloatingGlyphs />
-      <div className="relative mx-auto max-w-6xl px-6">
-        <Reveal className="mb-12 text-center">
-          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-bronze">
-            O zodíaco
+    <section className="relative overflow-hidden bg-noturno py-20 sm:py-28">
+      <AnimatedCosmicBackdrop variant="about" />
+      <div className="relative mx-auto max-w-3xl px-6 text-center">
+        <Reveal>
+          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-bronze-light">
+            O próximo passo
           </span>
-          <h2 className="mt-3 font-display text-3xl font-semibold text-noturno sm:text-4xl">
-            Os 12 signos e o que eles revelam
+          <h2 className="mt-3 font-display text-3xl font-semibold text-offwhite sm:text-4xl">
+            Seu mapa astral foi calculado.
+            <br />
+            Agora vem a parte mais importante.
           </h2>
-          <p className="mx-auto mt-4 max-w-lg text-base text-ink-soft">
-            Passe o mouse ou toque em cada signo para ver as datas, o elemento e
-            o planeta regente.
+        </Reveal>
+
+        <Reveal delay={100} className="mt-8 space-y-4 text-left sm:text-center">
+          <p className="text-base leading-relaxed text-offwhite/75">
+            O cálculo do mapa astral revela com precisão a posição dos planetas,
+            dos signos, das casas e dos principais aspectos no exato momento do
+            seu nascimento.
+          </p>
+          <p className="text-base leading-relaxed text-offwhite/75">
+            Mas esses dados são apenas o começo.
+            <br />O verdadeiro valor do mapa astral está na interpretação.
+          </p>
+          <p className="text-base leading-relaxed text-offwhite/75">
+            É ela que revela como essas energias se manifestam na sua
+            personalidade, nos seus relacionamentos, na sua carreira, nos
+            desafios que se repetem ao longo da vida e nos potenciais que talvez
+            você ainda nem tenha descoberto.
+          </p>
+          <p className="text-base leading-relaxed text-offwhite/75">
+            Nenhum mapa astral é igual a outro. E nenhuma interpretação deveria
+            ser baseada em significados prontos ou generalizações.
+          </p>
+          <p className="text-base leading-relaxed text-offwhite/75">
+            Há mais de 40 anos, dedico-me a traduzir a linguagem simbólica da
+            Astrologia de forma clara, profunda e personalizada, ajudando cada
+            pessoa a compreender a própria história com mais consciência e
+            direção.
+          </p>
+          <p className="text-base font-medium leading-relaxed text-offwhite">
+            Mais do que explicar o seu mapa, a Consultoria Astrológica permite
+            que você compreenda a si mesmo.
           </p>
         </Reveal>
 
-        <Reveal delay={100}>
-          <SignsShowcase />
+        <Reveal delay={180} className="mt-10">
+          <a
+            href={EXTERNAL_LINKS.whatsapp}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="inline-flex items-center gap-2 rounded-xl bg-marte px-6 py-3.5 text-[15px] font-semibold text-offwhite transition-transform hover:scale-[1.02] active:scale-[0.99]"
+            style={{ animation: 'btn-pulse 2.2s ease-in-out infinite' }}
+          >
+            <Sparkles size={18} />
+            Agende sua Consultoria Astrológica
+          </a>
+          <p className="mt-3 text-sm text-offwhite/60">
+            Descubra o verdadeiro significado do seu mapa.
+          </p>
         </Reveal>
       </div>
     </section>
@@ -323,7 +476,6 @@ function SignsSection() {
 }
 
 function HowItWorksSection() {
-  const { openFlow } = useGenerateFlow();
   const steps = [
     {
       icon: <UserRoundPen size={20} />,
@@ -382,18 +534,6 @@ function HowItWorksSection() {
             </Reveal>
           ))}
         </div>
-
-        <Reveal className="mt-10 text-center" delay={200}>
-          <button
-            type="button"
-            onClick={openFlow}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-marte px-6 py-3.5 text-[15px] font-semibold text-offwhite transition-all hover:bg-marte-dark hover:shadow-lg hover:shadow-marte/25 active:scale-[0.99]"
-            style={{ animation: 'btn-pulse 2.2s ease-in-out infinite' }}
-          >
-            <Sparkles size={18} />
-            Gere seu mapa astral gratuito
-          </button>
-        </Reveal>
       </div>
     </section>
   );
@@ -428,27 +568,57 @@ function EphemerisSection() {
   );
 }
 
-function FeaturesSection() {
-  const features = [
+function MapaFaqSection() {
+  return (
+    <section
+      id="faq"
+      className="relative overflow-hidden bg-offwhite py-20 sm:py-28"
+    >
+      <FloatingGlyphs />
+      <div className="relative mx-auto max-w-6xl px-6">
+        <Reveal className="mb-12 text-center">
+          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-bronze">
+            Perguntas frequentes
+          </span>
+          <h2 className="mt-3 font-display text-3xl font-semibold text-noturno sm:text-4xl">
+            Tire suas dúvidas sobre o mapa astral
+          </h2>
+        </Reveal>
+
+        <Reveal delay={100}>
+          <FaqAccordion items={MAPA_FAQ_ITEMS} />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function ConsultoriaSection() {
+  const mapItems = [
     {
       icon: <Orbit size={18} />,
       title: 'Planetas e signos',
-      text: 'Posição exata de Sol, Lua e todos os planetas no momento do seu nascimento.',
+      text: 'A posição exata do Sol, da Lua e de todos os planetas no momento do seu nascimento.',
     },
     {
       icon: <Compass size={18} />,
-      title: 'As 12 casas',
-      text: 'Entenda como cada área da sua vida é influenciada pelos astros.',
+      title: 'As 12 casas astrológicas',
+      text: 'A distribuição dos planetas pelas áreas da vida representadas em seu mapa.',
     },
     {
       icon: <Sparkles size={18} />,
       title: 'Aspectos planetários',
-      text: 'As conexões entre os planetas que revelam seus talentos e desafios.',
+      text: 'Os principais ângulos e conexões entre os planetas, calculados com precisão.',
     },
     {
       icon: <ScrollText size={18} />,
       title: 'Mapas salvos',
-      text: 'Guarde quantos mapas quiser na sua conta — seu, de familiares ou amigos.',
+      text: 'Armazene gratuitamente quantos mapas desejar em sua conta e consulte-os sempre que precisar.',
+    },
+    {
+      icon: <Sparkles size={18} />,
+      title: 'Interpretação personalizada (Consultoria Astrológica)',
+      text: 'O cálculo mostra como o céu estava no momento do seu nascimento. A Consultoria Astrológica revela o que esse céu significa para a sua vida.',
     },
   ];
 
@@ -466,18 +636,42 @@ function FeaturesSection() {
         </Reveal>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {features.map((feature, index) => (
-            <Reveal key={feature.title} delay={index * 80}>
-              <div className="flex h-full flex-col gap-3 rounded-2xl border border-offwhite/10 bg-offwhite/5 p-6">
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-bronze-light/20 text-bronze-light">
-                  {feature.icon}
+          {mapItems.map((item, index) => (
+            <Reveal
+              key={item.title}
+              delay={index * 80}
+              className={
+                index === 4 ? 'sm:col-span-2 lg:col-span-4' : undefined
+              }
+            >
+              <div
+                className={`flex h-full flex-col gap-3 rounded-2xl border p-6 ${
+                  index === 4
+                    ? 'border-bronze-light/30 bg-bronze-light/10 sm:flex-row sm:items-center'
+                    : 'border-offwhite/10 bg-offwhite/5'
+                }`}
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-bronze-light/20 text-bronze-light">
+                  {item.icon}
                 </span>
-                <h3 className="font-display text-base font-semibold text-offwhite">
-                  {feature.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-offwhite/65">
-                  {feature.text}
-                </p>
+                <div className="flex-1">
+                  <h3 className="font-display text-base font-semibold text-offwhite">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 text-sm leading-relaxed text-offwhite/65">
+                    {item.text}
+                  </p>
+                </div>
+                {index === 4 && (
+                  <a
+                    href={EXTERNAL_LINKS.whatsapp}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="mt-2 inline-flex shrink-0 items-center gap-2 rounded-xl bg-marte px-5 py-2.5 text-sm font-semibold text-offwhite transition-all hover:bg-marte-dark sm:mt-0"
+                  >
+                    Marcar consulta
+                  </a>
+                )}
               </div>
             </Reveal>
           ))}
@@ -487,85 +681,59 @@ function FeaturesSection() {
   );
 }
 
-function AboutSection() {
-  const credentials = [
-    { icon: <GraduationCap size={15} />, label: '+40 anos de estudo' },
-    { icon: <Layers3 size={15} />, label: 'Tarólogo' },
-    { icon: <Brain size={15} />, label: 'Psicólogo' },
-  ];
-
+function ConsultaFaqSection() {
   return (
-    <section className="relative overflow-hidden bg-noturno py-20 sm:py-28">
-      <div
-        className="absolute inset-0"
-        style={{
-          background: 'linear-gradient(180deg, #0E2A5E 0%, #081E48 100%)',
-        }}
-      />
-      <AnimatedCosmicBackdrop variant="about" />
+    <section
+      id="faq-consultoria"
+      className="relative overflow-hidden bg-offwhite py-20 sm:py-28"
+    >
+      <FloatingGlyphs />
+      <div className="relative mx-auto max-w-6xl px-6">
+        <Reveal className="mb-12 text-center">
+          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-bronze">
+            Consulta com José Antonio
+          </span>
+          <h2 className="mt-3 font-display text-3xl font-semibold text-noturno sm:text-4xl">
+            Dúvidas sobre a Consulta Astrológica
+          </h2>
+        </Reveal>
 
-      <div className="relative mx-auto max-w-5xl px-6">
-        <div className="grid gap-12 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-14">
-          <Reveal direction="left" className="flex justify-center">
-            <div className="relative flex shrink-0 items-center justify-center">
-              <SpiralOrbit
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-                size="clamp(230px, 32vw, 320px)"
-                duration={80}
-                opacity={0.55}
-              />
-              <div
-                className="absolute h-52 w-52 rounded-full opacity-60 blur-xl sm:h-64 sm:w-64"
-                style={{
-                  background:
-                    'conic-gradient(from 180deg, #C70039, #B8860B, #081E48, #C70039)',
-                  animation: 'orbit-spin 12s linear infinite',
-                }}
-                aria-hidden
-              />
-              <img
-                src="/images/jose-antonio-perfil.png"
-                alt="Astrólogo José Antonio"
-                className="relative h-52 w-52 rounded-full border-4 border-offwhite/90 object-cover shadow-2xl sm:h-64 sm:w-64"
-              />
-            </div>
-          </Reveal>
-
-          <Reveal
-            direction="right"
-            delay={100}
-            className="text-center sm:text-left"
-          >
-            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-bronze-light">
-              O astrólogo
-            </span>
-            <h2 className="mt-3 font-display text-3xl font-semibold text-offwhite sm:text-4xl">
-              José Antonio Coutinho Vinhas
-            </h2>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-offwhite/70">
-              Com mais de 40 anos de estudo e atendimento a inúmeros clientes,
-              José Antonio traduz a linguagem dos astros para a realidade
-              prática da vida. Também tarólogo e psicólogo, une técnica e
-              sensibilidade humana para contribuir com o autoconhecimento de
-              seus clientes e leitores.
-            </p>
-
-            <div className="mt-6 flex flex-wrap justify-center gap-2.5 sm:justify-start">
-              {credentials.map((item) => (
-                <span
-                  key={item.label}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-offwhite/15 bg-offwhite/5 px-3.5 py-1.5 text-xs font-medium text-offwhite/80"
-                >
-                  {item.icon}
-                  {item.label}
-                </span>
-              ))}
-            </div>
-
-            <div className="mx-auto mt-8 h-px w-20 bg-gradient-to-r from-bronze to-bronze-light sm:mx-0" />
-          </Reveal>
-        </div>
+        <Reveal delay={100}>
+          <FaqAccordion items={CONSULTA_FAQ_ITEMS} />
+        </Reveal>
       </div>
+    </section>
+  );
+}
+
+function WhatsappSection() {
+  return (
+    <section className="bg-marte py-16 sm:py-20">
+      <Reveal className="mx-auto flex max-w-4xl flex-col items-center gap-6 px-6 text-center">
+        <span
+          className="flex h-14 w-14 items-center justify-center rounded-full bg-offwhite/15"
+          style={{ animation: 'float-soft 4s ease-in-out infinite' }}
+        >
+          <MessageCircle size={26} className="text-offwhite" />
+        </span>
+        <h2 className="font-display text-2xl font-semibold text-offwhite sm:text-3xl">
+          Quer uma leitura personalizada do seu mapa?
+        </h2>
+        <p className="max-w-xl text-offwhite/85">
+          Marque sua consulta diretamente pelo WhatsApp e aprofunde a
+          interpretação do seu mapa astral com José Antonio.
+        </p>
+        <a
+          href={EXTERNAL_LINKS.whatsapp}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="inline-flex items-center gap-2 rounded-xl bg-offwhite px-6 py-3.5 text-[15px] font-semibold text-marte transition-transform hover:scale-[1.02] active:scale-[0.99]"
+          style={{ animation: 'btn-pulse-light 2.2s ease-in-out infinite' }}
+        >
+          <MessageCircle size={18} />
+          Marcar consulta no WhatsApp
+        </a>
+      </Reveal>
     </section>
   );
 }
@@ -588,16 +756,30 @@ function BookSection() {
 
             <div className="flex-1 text-center sm:text-left">
               <span className="text-xs font-semibold uppercase tracking-[0.25em] text-bronze">
-                Para se aprofundar
+                Compreenda os grandes ciclos de 2026
               </span>
               <h2 className="mt-2 font-display text-xl font-semibold text-noturno sm:text-2xl">
-                Guia Astrológico 2026: O Ano da Conquista
+                Guia Astrológico 2026 – O Ano da Conquista
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                Depois de conhecer seu mapa astral, entenda quando agir, quando
-                esperar e como tomar decisões melhores em 2026. Um manual
-                estratégico — não de previsões — para atravessar os próximos 12
-                meses com mais direção, escrito por José Antonio.
+                Conhecer o seu mapa astral revela quem você é. Compreender os
+                grandes movimentos do céu mostra como 2026 poderá influenciar a
+                sua jornada.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+                No Guia Astrológico 2026, José Antonio reúne previsões
+                astrológicas fundamentadas nos principais ciclos do ano e as
+                traduz em uma linguagem clara, simbólica e estratégica, ajudando
+                você a reconhecer oportunidades, enfrentar desafios e tomar
+                decisões com mais consciência.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+                Mais do que prever acontecimentos, este guia mostra como
+                utilizar o conhecimento astrológico para se preparar melhor para
+                eles.
+              </p>
+              <p className="mt-3 text-sm font-medium leading-relaxed text-noturno">
+                Porque, em 2026, força sem estratégia é apenas desgaste.
               </p>
 
               <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-start">
@@ -666,38 +848,41 @@ function BookReelsSection() {
   );
 }
 
-function FaqSection() {
+function SignsSection() {
   return (
     <section
-      id="faq"
+      id="signos"
       className="relative overflow-hidden bg-offwhite py-20 sm:py-28"
     >
       <FloatingGlyphs />
       <div className="relative mx-auto max-w-6xl px-6">
         <Reveal className="mb-12 text-center">
           <span className="text-xs font-semibold uppercase tracking-[0.25em] text-bronze">
-            Perguntas frequentes
+            O zodíaco
           </span>
           <h2 className="mt-3 font-display text-3xl font-semibold text-noturno sm:text-4xl">
-            Tire suas dúvidas sobre o mapa astral
+            Os 12 Caminhos da Alma: a luz e a sombra do zodíaco
           </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-base text-ink-soft">
+            Na Astrologia Psicológica, o mapa não é um destino, mas um caminho
+            de consciência. Cada signo representa uma força viva que, se
+            consciente, transforma-se em potencialidade e luz; se inconsciente,
+            manifesta-se como sombra, medos e padrões repetitivos.
+          </p>
+          <p className="mx-auto mt-3 max-w-2xl text-base text-ink-soft">
+            A sombra não é um defeito, mas tudo o que ainda não integramos:
+            nossas defesas e feridas. O autoconhecimento é o convite para
+            responder à pergunta essencial de cada signo. Descubra agora a
+            essência mais profunda do seu signo solar.
+          </p>
+          <p className="mx-auto mt-4 max-w-lg text-sm font-medium text-bronze">
+            Passe o mouse ou toque em cada signo para ler suas principais
+            características de luz e sombra.
+          </p>
         </Reveal>
 
         <Reveal delay={100}>
-          <FaqAccordion items={MAPA_FAQ_ITEMS} />
-        </Reveal>
-
-        <Reveal className="mb-12 mt-20 text-center">
-          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-bronze">
-            Consulta com José Antonio
-          </span>
-          <h2 className="mt-3 font-display text-3xl font-semibold text-noturno sm:text-4xl">
-            Dúvidas sobre a Consulta Astrológica
-          </h2>
-        </Reveal>
-
-        <Reveal delay={100}>
-          <FaqAccordion items={CONSULTA_FAQ_ITEMS} />
+          <SignsShowcase />
         </Reveal>
       </div>
     </section>
@@ -836,10 +1021,6 @@ function FinalCtaSection() {
           <h2 className="mt-4 font-display text-3xl font-semibold text-offwhite sm:text-4xl">
             Seu mapa astral está esperando pelos astros certos.
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-offwhite/70">
-            Informe seu e-mail e uma senha, e descubra agora os planetas, casas
-            e aspectos calculados no exato momento do seu nascimento.
-          </p>
         </div>
 
         <button
@@ -852,38 +1033,6 @@ function FinalCtaSection() {
           Gere seu mapa astral gratuito
         </button>
       </div>
-    </section>
-  );
-}
-
-function WhatsappSection() {
-  return (
-    <section className="bg-marte py-16 sm:py-20">
-      <Reveal className="mx-auto flex max-w-4xl flex-col items-center gap-6 px-6 text-center">
-        <span
-          className="flex h-14 w-14 items-center justify-center rounded-full bg-offwhite/15"
-          style={{ animation: 'float-soft 4s ease-in-out infinite' }}
-        >
-          <MessageCircle size={26} className="text-offwhite" />
-        </span>
-        <h2 className="font-display text-2xl font-semibold text-offwhite sm:text-3xl">
-          Quer uma leitura personalizada do seu mapa?
-        </h2>
-        <p className="max-w-xl text-offwhite/85">
-          Marque sua consulta diretamente pelo WhatsApp e aprofunde a
-          interpretação do seu mapa astral com José Antonio.
-        </p>
-        <a
-          href={EXTERNAL_LINKS.whatsapp}
-          target="_blank"
-          rel="noreferrer noopener"
-          className="inline-flex items-center gap-2 rounded-xl bg-offwhite px-6 py-3.5 text-[15px] font-semibold text-marte transition-transform hover:scale-[1.02] active:scale-[0.99]"
-          style={{ animation: 'btn-pulse-light 2.2s ease-in-out infinite' }}
-        >
-          <MessageCircle size={18} />
-          Marcar consulta no WhatsApp
-        </a>
-      </Reveal>
     </section>
   );
 }
