@@ -92,9 +92,9 @@ function AboutSection() {
             Astrologia · Autoconhecimento · Direção
           </span>
           <h1 className="mt-5 font-display text-4xl font-black uppercase leading-[1.05] text-offwhite sm:text-6xl">
-            José Antonio
+            Astrólogo
             <br />
-            <span className="bronze-gradient-text">Coutinho Vinhas</span>
+            <span className="bronze-gradient-text">José Antonio</span>
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-offwhite/80">
             Há mais de 40 anos traduzindo a linguagem dos astros em clareza,
@@ -152,9 +152,7 @@ function AboutSection() {
             <span className="text-xs font-semibold uppercase tracking-[0.25em] text-bronze-light">
               O Astrólogo
             </span>
-            <h2 className="mt-3 font-display text-3xl font-semibold text-offwhite sm:text-4xl">
-              José Antonio Coutinho Vinhas
-            </h2>
+
             <p className="mt-5 max-w-xl text-base leading-relaxed text-offwhite/70">
               Há mais de 40 anos, José Antonio estuda a Astrologia como um
               caminho de autoconhecimento e desenvolvimento da consciência.

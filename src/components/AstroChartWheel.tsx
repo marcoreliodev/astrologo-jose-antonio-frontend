@@ -55,7 +55,7 @@ function toDegreeMinute(longitude: number): { degree: number; minute: number } {
 
 export function AstroChartWheel({
   chartData,
-  size = 560,
+  size = 600,
 }: {
   chartData: ChartData;
   size?: number;
