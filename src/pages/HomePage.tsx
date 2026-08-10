@@ -1,16 +1,5 @@
 import { useState } from 'react';
-import {
-  MessageCircle,
-  Sparkles,
-  Orbit,
-  Compass,
-  Link2,
-  UserRoundPen,
-  Wand2,
-  ScrollText,
-  BookOpen,
-  Check,
-} from 'lucide-react';
+import { MessageCircle, Sparkles, Link2, BookOpen, Check } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { LandingHeader } from '../components/LandingHeader';
 import { LandingFooter } from '../components/LandingFooter';
@@ -50,10 +39,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-offwhite">
       <LandingHeader />
-      <AboutSection />
-      <ConsultoriaSection />
-      <HowItWorksSection />
-      <HeroSection />
+      <AboutAndHeroSection />
       <InterpretacaoSection />
       <ConsultaFaqSection />
       <BookSection />
@@ -70,9 +56,23 @@ export default function HomePage() {
   );
 }
 
-function AboutSection() {
+function AboutAndHeroSection() {
+  const [generatedChart, setGeneratedChart] = useState<AstralChart | null>(
+    null
+  );
+
+  const resetFlow = () => {
+    setGeneratedChart(null);
+  };
+
+  const heroBullets = [
+    'Planetas, casas e aspectos calculados com precisão',
+    'Dados astrológicos organizados com legendas para facilitar a identificação',
+  ];
+
   return (
     <section className="relative overflow-hidden bg-noturno">
+      {/* background único para About + Hero */}
       <div
         className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: "url('/images/hero-background.webp')" }}
@@ -86,6 +86,7 @@ function AboutSection() {
       />
       <AnimatedCosmicBackdrop variant="hero" />
 
+      {/* ===== Conteúdo do About ===== */}
       <div className="relative mx-auto flex max-w-5xl flex-col items-center px-6 pt-20 pb-10 text-center sm:pt-28 sm:pb-14">
         <Reveal>
           <span className="text-xs font-semibold uppercase tracking-[0.35em] text-bronze-light">
@@ -184,39 +185,8 @@ function AboutSection() {
           </Reveal>
         </div>
       </div>
-    </section>
-  );
-}
 
-function HeroSection() {
-  const [generatedChart, setGeneratedChart] = useState<AstralChart | null>(
-    null
-  );
-
-  const resetFlow = () => {
-    setGeneratedChart(null);
-  };
-
-  const heroBullets = [
-    'Planetas, casas e aspectos calculados com precisão',
-    'Dados astrológicos organizados com legendas para facilitar a identificação',
-  ];
-
-  return (
-    <section className="relative overflow-hidden bg-noturno">
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/images/hero-background.webp')" }}
-      />
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            'linear-gradient(180deg, rgba(8,30,72,0.75) 0%, rgba(14,42,94,0.85) 100%)',
-        }}
-      />
-      <AnimatedCosmicBackdrop variant="hero" />
-
+      {/* ===== Conteúdo do Hero ===== */}
       {generatedChart ? (
         <div
           id="gerar-mapa"
@@ -473,70 +443,6 @@ function InterpretacaoSection() {
   );
 }
 
-function HowItWorksSection() {
-  const steps = [
-    {
-      icon: <UserRoundPen size={20} />,
-      title: 'Informe seus dados',
-      text: 'Nome, data, horário e cidade de nascimento — a matéria-prima do seu mapa.',
-    },
-    {
-      icon: <Wand2 size={20} />,
-      title: 'Calculamos seu mapa',
-      text: 'Planetas, casas e aspectos são calculados com precisão astronômica.',
-    },
-    {
-      icon: <Orbit size={20} />,
-      title: 'Veja sua roda astral',
-      text: 'Visualize seu mapa em uma roda interativa, com todos os detalhes explicados.',
-    },
-  ];
-
-  return (
-    <section
-      id="como-funciona"
-      className="relative overflow-hidden bg-offwhite py-20 sm:py-28"
-    >
-      <FloatingGlyphs />
-      <div className="relative mx-auto max-w-6xl px-6">
-        <Reveal className="mb-14 text-center">
-          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-bronze">
-            Como funciona
-          </span>
-          <h2 className="mt-3 font-display text-3xl font-semibold text-noturno sm:text-4xl">
-            Seu mapa astral em 3 passos
-          </h2>
-          <p className="mx-auto mt-4 max-w-lg text-base text-ink-soft">
-            Simples, rápido e gratuito. Leva menos de um minuto para gerar o
-            mapa completo.
-          </p>
-        </Reveal>
-
-        <div className="grid gap-6 sm:grid-cols-3">
-          {steps.map((step, index) => (
-            <Reveal key={step.title} delay={index * 100}>
-              <div className="relative flex flex-col items-center gap-4 rounded-2xl border border-line bg-white p-8 text-center">
-                <span className="absolute -top-4 flex h-8 w-8 items-center justify-center rounded-full bg-marte text-sm font-bold text-offwhite">
-                  {index + 1}
-                </span>
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-bronze-light/40 text-bronze">
-                  {step.icon}
-                </span>
-                <h3 className="font-display text-lg font-semibold text-noturno">
-                  {step.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-ink-soft">
-                  {step.text}
-                </p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function EphemerisSection() {
   return (
     <section
@@ -586,94 +492,6 @@ function MapaFaqSection() {
         <Reveal delay={100}>
           <FaqAccordion items={MAPA_FAQ_ITEMS} />
         </Reveal>
-      </div>
-    </section>
-  );
-}
-
-function ConsultoriaSection() {
-  const mapItems = [
-    {
-      icon: <Orbit size={18} />,
-      title: 'Planetas e signos',
-      text: 'A posição exata do Sol, da Lua e de todos os planetas no momento do seu nascimento.',
-    },
-    {
-      icon: <Compass size={18} />,
-      title: 'As 12 casas astrológicas',
-      text: 'A distribuição dos planetas pelas áreas da vida representadas em seu mapa.',
-    },
-    {
-      icon: <Sparkles size={18} />,
-      title: 'Aspectos planetários',
-      text: 'Os principais ângulos e conexões entre os planetas, calculados com precisão.',
-    },
-    {
-      icon: <ScrollText size={18} />,
-      title: 'Mapas salvos',
-      text: 'Armazene gratuitamente quantos mapas desejar em sua conta e consulte-os sempre que precisar.',
-    },
-    {
-      icon: <Sparkles size={18} />,
-      title: 'Interpretação personalizada (Consultoria Astrológica)',
-      text: 'O cálculo mostra como o céu estava no momento do seu nascimento. A Consultoria Astrológica revela o que esse céu significa para a sua vida.',
-    },
-  ];
-
-  return (
-    <section className="relative overflow-hidden bg-noturno py-20 sm:py-24">
-      <AnimatedCosmicBackdrop variant="about" />
-      <div className="relative mx-auto max-w-6xl px-6">
-        <Reveal className="mb-12 text-center">
-          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-bronze">
-            O que você recebe
-          </span>
-          <h2 className="mt-3 font-display text-3xl font-semibold text-offwhite sm:text-4xl">
-            Um mapa astral completo
-          </h2>
-        </Reveal>
-
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {mapItems.map((item, index) => (
-            <Reveal
-              key={item.title}
-              delay={index * 80}
-              className={
-                index === 4 ? 'sm:col-span-2 lg:col-span-4' : undefined
-              }
-            >
-              <div
-                className={`flex h-full flex-col gap-3 rounded-2xl border p-6 ${
-                  index === 4
-                    ? 'border-bronze-light/30 bg-bronze-light/10 sm:flex-row sm:items-center'
-                    : 'border-offwhite/10 bg-offwhite/5'
-                }`}
-              >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-bronze-light/20 text-bronze-light">
-                  {item.icon}
-                </span>
-                <div className="flex-1">
-                  <h3 className="font-display text-base font-semibold text-offwhite">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-offwhite/65">
-                    {item.text}
-                  </p>
-                </div>
-                {index === 4 && (
-                  <a
-                    href={EXTERNAL_LINKS.whatsapp}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="mt-2 inline-flex shrink-0 items-center gap-2 rounded-xl bg-marte px-5 py-2.5 text-sm font-semibold text-offwhite transition-all hover:bg-marte-dark sm:mt-0"
-                  >
-                    Marcar consulta
-                  </a>
-                )}
-              </div>
-            </Reveal>
-          ))}
-        </div>
       </div>
     </section>
   );
